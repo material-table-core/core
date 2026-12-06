@@ -16,6 +16,7 @@ import { useLocalizationStore, useIconStore, useOptionStore } from '@store';
 let searchTimer;
 
 export function MTableToolbar(props) {
+  const { onSearchChanged } = props;
   const theme = useTheme();
   const localization = useLocalizationStore().toolbar;
   const [searchText, setSearchText] = useState(props.searchText);
@@ -33,7 +34,7 @@ export function MTableToolbar(props) {
     setSearchText(searchText);
     props.dataManager.changeSearchText(searchText);
     if (!props.isRemoteData) {
-      props.onSearchChanged(searchText);
+      onSearchChanged(searchText);
       return;
     }
 
@@ -41,7 +42,7 @@ export function MTableToolbar(props) {
       clearTimeout(searchTimer);
     }
     searchTimer = setTimeout(() => {
-      props.onSearchChanged(searchText);
+      onSearchChanged(searchText);
       searchTimer = null;
     }, props.searchDebounceDelay);
   };
